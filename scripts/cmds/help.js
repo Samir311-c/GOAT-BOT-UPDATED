@@ -4,7 +4,7 @@ const { commands, aliases } = global.GoatBot;
 function getDescription(config, langCode) {
   const desc = config.shortDescription || config.description || config.longDescription;
 
-  if (!desc) return "No description available";
+  if (!desc) return "No description available ok";
   if (typeof desc === "string") return desc;
 
   if (typeof desc === "object") {
@@ -147,7 +147,7 @@ module.exports = {
         const emoji = getCategoryEmoji(category);
 
         helpMsg += `┣━━〔 ${emoji} ${category} (${names.length}) 〕\n`;
-        helpMsg += `┃ ${names.map((cmd, idx) => `${idx + 1}. ${cmd}`).join(" • ")}\n`;
+        helpMsg += `┃ ${names.map(cmd => `〘 ${cmd} 〙`).join(" ")}\n`;
         helpMsg += `┃\n`;
       }
 
