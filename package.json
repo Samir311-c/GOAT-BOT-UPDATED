@@ -25,7 +25,7 @@
     "fs": "^0.0.1-security",
     "fs-extra": "^11.1.0",
     "ffmpeg-static": "^5.2.0",
-    "fca-nx": "^7.5.6",
+    "fca-nx": "^7.6.8",
     "googleapis": "^100.0.0",
     "gif-encoder-2": "^1.0.5",
     "gradient-string": "^2.0.2",
@@ -57,13 +57,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ntkhang03/Goat-Bot-V2.git"
+    "url": "git+https://github.com/maybe-nx/GOAT-BOT-UPDATED.git"
   },
   "keywords": [],
   "bugs": {
-    "url": "https://github.com/ntkhang03/Goat-Bot-V2/issues"
+    "url": "https://github.com/maybe-nx/GOAT-BOT-UPDATED/issues"
   },
-  "homepage": "https://github.com/ntkhang03/Goat-Bot-V2#readme",
+  "homepage": "https://github.com/maybe-nx/GOAT-BOT-UPDATED#readme",
   "devDependencies": {
     "@types/bun": "latest",
     "eslint": "^8.2.0",

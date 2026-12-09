@@ -1,6 +1,6 @@
 /**
  * Created by xalman
- *repository: https://github.com/xalmandevv/GOAT-BOT-UPDATED
+ *repository: https://github.com/maybe-nx/GOAT-BOT-UPDATED
  * NX GOAT-BOT-UPDATED - Web Control Panel
  * Panel password: set in the PANEL_PASSWORD constant below.
  */
@@ -1165,8 +1165,8 @@ footer .small{opacity:.7}
   <footer>
     <div class="credit">Created by <b class="grad">xalman</b></div>
     <div class="links">
-      <a href="https://github.com/xalmandevv" target="_blank" rel="noopener noreferrer">&#128025; GitHub: xalmandevv</a>
-      <a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED" target="_blank" rel="noopener noreferrer">&#128016; Bot repository: GOAT-BOT-UPDATED</a>
+      <a href="https://github.com/maybe-nx" target="_blank" rel="noopener noreferrer">&#128025; GitHub: maybe-nx</a>
+      <a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED" target="_blank" rel="noopener noreferrer">&#128016; Bot repository: GOAT-BOT-UPDATED</a>
     </div>
     <div class="small">NX GoatBot &middot; dashboard auto-refreshes every 3 seconds</div>
   </footer>

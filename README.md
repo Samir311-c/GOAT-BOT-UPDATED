@@ -16,7 +16,7 @@
 The Facebook Chat API layer that drives every message, reaction and event the bot handles.</p>
 
 <img src="https://img.shields.io/badge/ENGINE-fca--nx-7000FF?style=for-the-badge&logo=npm&logoColor=white" alt="Engine fca-nx"/>
-<img src="https://img.shields.io/badge/VERSION-%5E7.5.6-00D9FF?style=for-the-badge&logo=semanticrelease&logoColor=white" alt="fca-nx version"/>
+<img src="https://img.shields.io/badge/VERSION-%5E7.6.8-00D9FF?style=for-the-badge&logo=semanticrelease&logoColor=white" alt="fca-nx version"/>
 <img src="https://img.shields.io/badge/E2EE-SUPPORTED-7000FF?style=for-the-badge&logo=npm&logoColor=white" alt="Engine fca-nx"/>
 <img src="https://img.shields.io/badge/LISTENER-MQTT%20REAL--TIME-9D4EDD?style=for-the-badge&logo=mqtt&logoColor=white" alt="MQTT"/>
 
@@ -30,16 +30,16 @@ The Facebook Chat API layer that drives every message, reaction and event the bo
 
 <br/><br/>
 
-<a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED"><img src="https://img.shields.io/github/stars/xalmandevv/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=STARS&color=7000FF" alt="Stars"/></a>
-<a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED/network/members"><img src="https://img.shields.io/github/forks/xalmandevv/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=FORKS&color=00D9FF" alt="Forks"/></a>
-<a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED"><img src="https://img.shields.io/github/watchers/xalmandevv/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=WATCHERS&color=9D4EDD" alt="Watchers"/></a>
-<a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED"><img src="https://img.shields.io/github/last-commit/xalmandevv/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=LAST%20UPDATE&color=FFD700" alt="Last Commit"/></a>
+<a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED"><img src="https://img.shields.io/github/stars/maybe-nx/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=STARS&color=7000FF" alt="Stars"/></a>
+<a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED/network/members"><img src="https://img.shields.io/github/forks/maybe-nx/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=FORKS&color=00D9FF" alt="Forks"/></a>
+<a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED"><img src="https://img.shields.io/github/watchers/maybe-nx/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=WATCHERS&color=9D4EDD" alt="Watchers"/></a>
+<a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED"><img src="https://img.shields.io/github/last-commit/maybe-nx/GOAT-BOT-UPDATED?style=for-the-badge&logo=github&label=LAST%20UPDATE&color=FFD700" alt="Last Commit"/></a>
 
 <br/>
 
 <img src="https://img.shields.io/badge/NODE.JS-22.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node 22.x"/>
 <img src="https://img.shields.io/badge/VERSION-2.0-7000FF?style=for-the-badge" alt="Version 2.0"/>
-<a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-FFD700?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT License"/></a>
+<a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-FFD700?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT License"/></a>
 
 <br/><br/>
 
@@ -185,7 +185,7 @@ Five permission tiers, checked in strict priority order.
 | | |
 |:---|:---|
 | 🐐 **Project** | GOAT-BOT-UPDATED |
-| ⚙️ **Engine** | [fca-nx](https://www.npmjs.com/package/fca-nx) `^7.2.5` |
+| ⚙️ **Engine** | [fca-nx](https://www.npmjs.com/package/fca-nx) `^7.6.8` |
 | 👨‍💻 **Developer** | NX / XALMAN |
 | 🟢 **Node.js** | 22.x |
 | 🏷️ **Version** | 2.0 |
@@ -263,7 +263,7 @@ Commands can also export `onReply`, `onChat`, `onReaction` and `onEvent` handler
 ## 📥 Installation
 
 ```bash
-git clone https://github.com/xalmandevv/GOAT-BOT-UPDATED.git
+git clone https://github.com/maybe-nx/GOAT-BOT-UPDATED.git
 cd GOAT-BOT-UPDATED
 npm install
 ```
@@ -318,16 +318,16 @@ docker run -d --name goat-bot goat-bot-updated
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=xalmandevv&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=9D4EDD&icon_color=00D9FF&text_color=FFFFFF" width="49%" alt="GitHub stats"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=xalmandevv&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=9D4EDD&text_color=FFFFFF" width="49%" alt="Top languages"/>
+<img src="https://github-readme-stats.vercel.app/api?username=maybe-nx&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=9D4EDD&icon_color=00D9FF&text_color=FFFFFF" width="49%" alt="GitHub stats"/>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=maybe-nx&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=9D4EDD&text_color=FFFFFF" width="49%" alt="Top languages"/>
 
 <br/><br/>
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=xalmandevv&theme=tokyonight&hide_border=true&background=00000000&ring=7000FF&fire=FFD700&currStreakLabel=00D9FF" width="70%" alt="Streak"/>
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=maybe-nx&theme=tokyonight&hide_border=true&background=00000000&ring=7000FF&fire=FFD700&currStreakLabel=00D9FF" width="70%" alt="Streak"/>
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=xalmandevv&label=GOAT-BOT+VISITORS&color=7000FF&style=for-the-badge&abbreviated=true" alt="Visitors"/>
+<img src="https://komarev.com/ghpvc/?username=maybe-nx&label=GOAT-BOT+VISITORS&color=7000FF&style=for-the-badge&abbreviated=true" alt="Visitors"/>
 
 </div>
 
@@ -391,7 +391,7 @@ Based on [Goat-Bot-V2](https://github.com/ntkhang03/Goat-Bot-V2) by **NTKhang**.
 
 <br/>
 
-<a href="https://github.com/xalmandevv/GOAT-BOT-UPDATED"><img src="https://img.shields.io/badge/GOAT--BOT--UPDATED-7000FF?style=for-the-badge&logo=github&logoColor=white" alt="GOAT-BOT-UPDATED"/></a>
+<a href="https://github.com/maybe-nx/GOAT-BOT-UPDATED"><img src="https://img.shields.io/badge/GOAT--BOT--UPDATED-7000FF?style=for-the-badge&logo=github&logoColor=white" alt="GOAT-BOT-UPDATED"/></a>
 
 <br/><br/>
 
