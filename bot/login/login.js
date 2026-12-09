@@ -432,7 +432,7 @@ for (const line of title) {
 const sub = [
   `GOAT-BOT-UPDATED-@${currentVersion} - A simple Bot chat messenger use personal account`,
   "Created by NTKhang with ♡ | Fixed by XALMAN",
-  "GITHUB: https://github.com/xalmandevv/GOAT-BOT-UPDATED",
+  "GITHUB: https://github.com/maybe-nx/GOAT-BOT-UPDATED",
   "ALL VERSIONS NOT RELEASED HERE ARE FAKE"
 ];
 
