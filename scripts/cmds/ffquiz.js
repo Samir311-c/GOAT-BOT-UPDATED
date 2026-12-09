@@ -1,22 +1,66 @@
 const axios = require("axios");
 
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+  return apiConfigRequest;
+}
+
 module.exports = {
   config: {
     name: "ffquiz",
     aliases: ["ffqz"],
-    version: "1.0.7",
-    author: "Azadx69x",
+    version: "1.0",
+    author: "xalman",
     role: 0,
     category: "GAMES",
-    description: "🎮 Free Fire Quiz"
+    description: " Free Fire Quiz"
   },
 
   onStart: async function({ api, event, usersData }) {
     try {
       if (!global.GoatBot.onReply) global.GoatBot.onReply = new Map();
 
-      const response = await axios.get("https://azadx69x-all-apis-top.vercel.app/api/ffquiz");
-      const q = response.data.quiz;
+      const base = await getApiBaseUrl();
+      const apiUrl = `${base}/api/ffquiz`;
+      
+      const response = await axios.get(apiUrl, { timeout: 15000 });
+      const q = response.data;
+
+      if (!q || !q.status || !q.question) {
+        throw new Error("Invalid API response");
+      }
 
       const options = {
         A: q.options[0].replace(/^A\.?\s*/, ""),
@@ -25,15 +69,7 @@ module.exports = {
         D: q.options[3].replace(/^D\.?\s*/, "")
       };
 
-      const quizMsg = `🔥➤ 𝐅𝐅 𝐐𝐔𝐈𝐙 🔥
-❓ ${q.question}
-
-🅰️ 𝐀) ${options.A}
-🅱️ 𝐁) ${options.B}
-🅾️ 𝐂) ${options.C}
-🅳️ 𝐃) ${options.D}
-
-⏰ 𝐇𝐮𝐫𝐫𝐲! 𝐑𝐞𝐩𝐥𝐲 𝐰𝐢𝐭𝐡 𝐀, 𝐁, 𝐂 or 𝐃`;
+      const quizMsg = `╭───〔 🎯 𝗙𝗙 𝗤𝗨𝗜𝗭 〕───╮\n│\n│ ❓ ${q.question}\n│\n│ 🅰️ 𝗔) ${options.A}\n│ 🅱️ 𝗕) ${options.B}\n│ 🅾️ 𝗖) ${options.C}\n│ 🅳 𝗗) ${options.D}\n│\n│ ⏱️ 𝗥𝗲𝗽𝗹𝘆 𝘄𝗶𝘁𝗵 𝗔, 𝗕, 𝗖 𝗼𝗿 𝗗\n│\n╰─────────────────────`;
 
       const msg = await api.sendMessage(quizMsg, event.threadID, event.messageID);
 
@@ -42,7 +78,8 @@ module.exports = {
         commandName: this.config.name,
         author: event.senderID,
         messageID: msg.messageID,
-        correctAnswer: q.answer.toUpperCase()
+        correctAnswer: q.answer.toUpperCase(),
+        correctText: q.correct_text
       });
 
       setTimeout(() => {
@@ -52,9 +89,9 @@ module.exports = {
 
     } catch (error) {
       if (error.response && error.response.status === 429) {
-        api.sendMessage("⚠️ 𝐒𝐞𝐫𝐯𝐞𝐫 𝐛𝐮𝐬𝐲, 𝐩𝐥𝐞𝐚𝐬𝐞 𝐰𝐚𝐢𝐭 𝐚 𝐟𝐞𝐰 𝐬𝐞𝐜𝐨𝐧𝐝𝐬 𝐚𝐧𝐝 𝐭𝐫𝐲 𝐚𝐠𝐚𝐢𝐧.", event.threadID, event.messageID);
+        api.sendMessage("⚠️ 𝗦𝗲𝗿𝘃𝗲𝗿 𝗶𝘀 𝗯𝘂𝘀𝘆. 𝗣𝗹𝗲𝗮𝘀𝗲 𝘁𝗿𝘆 𝗮𝗴𝗮𝗶𝗻 𝗶𝗻 𝗮 𝗳𝗲𝘄 𝘀𝗲𝗰𝗼𝗻𝗱𝘀.", event.threadID, event.messageID);
       } else {
-        api.sendMessage(`❌ 𝐄𝐫𝐫𝐨𝐫: ${error.message}`, event.threadID, event.messageID);
+        api.sendMessage(`❌ 𝗘𝗿𝗿𝗼𝗿: ${error.message}`, event.threadID, event.messageID);
       }
     }
   },
@@ -62,44 +99,43 @@ module.exports = {
   onReply: async function({ api, event, Reply, usersData }) {
     if (!Reply) return;
 
-    const { correctAnswer, author } = Reply;
+    const { correctAnswer, correctText, author, messageID } = Reply;
 
     if (event.senderID !== author)
-      return api.sendMessage("🐸 𝐄𝐢 𝐪𝐮𝐢𝐳 𝐭𝐦𝐫 𝐧𝐚, 𝐜𝐡𝐮𝐝𝐥𝐢𝐧𝐠 𝐩𝐨𝐧𝐠!", event.threadID, event.messageID);
+      return api.sendMessage("🐸 𝗧𝗵𝗶𝘀 𝗾𝘂𝗶𝘇 𝗶𝘀 𝗻𝗼𝘁 𝗳𝗼𝗿 𝘆𝗼𝘂! 𝗦𝘁𝗮𝗿𝘁 𝘆𝗼𝘂𝗿 𝗼𝘄𝗻.", event.threadID, event.messageID);
 
     const userReply = event.body.trim().toUpperCase();
 
     if (!["A","B","C","D"].includes(userReply))
-      return api.sendMessage("❌ 𝐑𝐞𝐩𝐥𝐲 𝐨𝐧𝐥𝐲 𝐀, 𝐁, 𝐂 𝐨𝐫 𝐃!", event.threadID, event.messageID);
+      return api.sendMessage("❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗿𝗲𝗽𝗹𝘆 𝘄𝗶𝘁𝗵 𝗔, 𝗕, 𝗖 𝗼𝗿 𝗗 𝗼𝗻𝗹𝘆!", event.threadID, event.messageID);
 
     const userData = await usersData.get(author);
     const rewardCoins = 500;
-    const rewardExp = 121;
-
-    try { await api.unsendMessage(Reply.messageID); } catch {}
-    global.GoatBot.onReply.delete(Reply.messageID);
 
     if (userReply === correctAnswer.toUpperCase()) {
       await usersData.set(author, {
-        money: userData.money + rewardCoins,
-        exp: userData.exp + rewardExp,
-        data: userData.data
+        money: (userData.money || 0) + rewardCoins,
+        data: userData.data || {}
       });
 
-      return api.sendMessage(
-        `✅ 𝐂𝐨𝐫𝐫𝐞𝐜𝐭 𝐀𝐧𝐬𝐰𝐞𝐫!
-🎁 +${rewardCoins} 𝐂𝐨𝐢𝐧𝐬
-⭐ +${rewardExp} 𝐄𝐗𝐏`,
-        event.threadID,
-        event.messageID
-      );
+      const editedMsg = `╭───〔 🎯 𝗙𝗙 𝗤𝗨𝗜𝗭 〕───╮\n│\n│ ✅ 𝗖𝗢𝗥𝗥𝗘𝗖𝗧 𝗔𝗡𝗦𝗪𝗘𝗥!\n│\n│ 📖 𝗘𝘅𝗽𝗹𝗮𝗻𝗮𝘁𝗶𝗼𝗻: ${correctText}\n│ 🎁 𝗥𝗲𝘄𝗮𝗿𝗱: +${rewardCoins} 𝗖𝗼𝗶𝗻𝘀\n│\n╰─────────────────────`;
+
+      try {
+        await api.editMessage(editedMsg, messageID);
+      } catch (e) {
+        await api.sendMessage(editedMsg, event.threadID);
+      }
+      
     } else {
-      return api.sendMessage(
-        `❌ 𝐖𝐫𝐨𝐧𝐠 𝐀𝐧𝐬𝐰𝐞𝐫!
-✔ 𝐑𝐢𝐠𝐡𝐭 𝐀𝐧𝐬𝐰𝐞𝐫: ${correctAnswer.toUpperCase()}`,
-        event.threadID,
-        event.messageID
-      );
+      const editedMsg = `╭───〔 🎯 𝗙𝗙 𝗤𝗨𝗜𝗭 〕───╮\n│\n│ ❌ 𝗪𝗥𝗢𝗡𝗚 𝗔𝗡𝗦𝗪𝗘𝗥!\n│\n│ ✔ 𝗥𝗶𝗴𝗵𝘁 𝗔𝗻𝘀𝘄𝗲𝗿: ${correctAnswer.toUpperCase()} (${correctText})\n│\n╰─────────────────────`;
+
+      try {
+        await api.editMessage(editedMsg, messageID);
+      } catch (e) {
+        await api.sendMessage(editedMsg, event.threadID);
+      }
     }
+
+    global.GoatBot.onReply.delete(messageID);
   }
 };
