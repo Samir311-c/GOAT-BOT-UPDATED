@@ -121,7 +121,7 @@ module.exports = {
 │ 💬 𝐆𝐑𝐎𝐔𝐏  ─>『 ${groupPrefix} 』
 │ 🕐 𝐓𝐈𝐌𝐄  ─>  ${time} • ${date}
 │ ⚙️ 𝐒𝐘𝐒𝐓𝐄𝐌  •   𝐎𝐍𝐋𝐈𝐍𝐄
-╰─〔 ✦𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐗𝐀𝐋𝐌𝐀𝐍✦ 〕─╯`,
+╰─〔 ✦𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 Ry Samir✦ 〕─╯`,
 			attachment: await getStreamFromURL(gif)
 		});
 	}
