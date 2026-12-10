@@ -128,7 +128,7 @@ module.exports = {
         `┃ ⚡ 𝐑𝐀𝐌 𝐔𝐬𝐞𝐝   : ${formatBytes(usedMem)} (${((usedMem / totalMem) * 100).toFixed(1)}%)\n` +
         `┃ 🔋 𝐑𝐀𝐌 𝐅𝐫𝐞𝐞   : ${formatBytes(freeMem)}\n` +
         `┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫\n` +
-        `┃ 👑 𝐀𝐮𝐭𝐡𝐨𝐫 : xalman\n` +
+        `┃ 👑 𝐀𝐮𝐭𝐡𝐨𝐫 : Ry Samir \n` +
         `┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛`;
 
       return await edit(msg, loading.messageID);
