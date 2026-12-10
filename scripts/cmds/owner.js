@@ -57,7 +57,7 @@ module.exports = {
    🕒 Time (BD)  : ${timeBD.format("hh:mm:ss A")}
 
 💎 Thanks for using my bot!
-⚡ Powered by XALMAN`;
+⚡ Powered by Ry Samir`;
 
     try {
       const video = await axios.get(videoLink, {
