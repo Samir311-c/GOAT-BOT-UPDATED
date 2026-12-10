@@ -28,7 +28,7 @@ module.exports = {
     const relationship = "Single";
 
     const videoLinks = [
-      "https://files.catbox.moe/vw4vpi.mp4"
+      "https://files.catbox.moe/4i0rm4.mp4"
     ];
 
     const videoLink = videoLinks[Math.floor(Math.random() * videoLinks.length)];
