@@ -185,6 +185,6 @@
     "autoMarkDelivery": false,
     "autoReconnect": true
   },
-  "e2ee": true,
+  "e2ee": false,
   "allowCredentialLogin": false
 }
