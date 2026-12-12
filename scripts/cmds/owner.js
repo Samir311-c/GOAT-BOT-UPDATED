@@ -1,13 +1,22 @@
-const axios = require("axios");
+Cmd install owner.js const axios = require("axios");
 const moment = require("moment-timezone");
 
 const PORTFOLIO = "https://xalman.page.gd";
+
+const http = axios.create({
+  timeout: 7000, // Fail fast (7s instead of 30s) if host is slow
+  maxRedirects: 5,
+  headers: {
+    "User-Agent": "Mozilla/5.0",
+    "Referer": "https://imgur.com/"
+  }
+});
 
 module.exports = {
   config: {
     name: "owner",
     aliases: ["admininfo", "info", "ownerinfo"],
-    version: "5.5",
+    version: "5.6",
     author: "xalman",
     countDown: 5,
     role: 0,
@@ -20,7 +29,7 @@ module.exports = {
     const ownerName = "Samir";
     const ownerAge = "15+";
     const fbName = "Ry Samir";
-    const messenger = "https://www.facebook.com/ry.samir";
+    const messenger = "https://www.facebook.com/Ry.Samir";
     const whatsapp = "https://wa.me/qr/2S××××××××××";
     const telegram = "@Nothing";
     const address = "Tangail, Dhaka, Bangladesh";
@@ -28,7 +37,7 @@ module.exports = {
     const relationship = "Single";
 
     const videoLinks = [
-      "https://files.catbox.moe/4i0rm4.mp4"
+      "https://files.catbox.moe/1fhw5z.mp4"
     ];
 
     const videoLink = videoLinks[Math.floor(Math.random() * videoLinks.length)];
@@ -60,14 +69,8 @@ module.exports = {
 ⚡ Powered by Ry Samir`;
 
     try {
-      const video = await axios.get(videoLink, {
-        responseType: "stream",
-        timeout: 30000,
-        maxRedirects: 5,
-        headers: {
-          "User-Agent": "Mozilla/5.0",
-          "Referer": "https://imgur.com/"
-        }
+      const video = await http.get(videoLink, {
+        responseType: "stream"
       });
 
       video.data.path = "owner.mp4";
@@ -78,14 +81,6 @@ module.exports = {
       });
     } catch (error) {
       return message.reply(infoMsg);
-    }
-  },
-
-  onChat: async function ({ event, message }) {
-    const body = event.body?.trim().toLowerCase();
-
-    if (["owner", "info", "admininfo", "ownerinfo"].includes(body)) {
-      return module.exports.onStart({ event, message });
     }
   }
 };
